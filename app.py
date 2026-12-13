@@ -13,7 +13,13 @@ from analyzer import MAX_CHARS, InputError, analyze
 from pdf_export import build_pdf
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-app = Flask(__name__)
+
+
+app = Flask(
+    __name__,
+    template_folder=os.path.join(BASE, "templates"),
+    static_folder=os.path.join(BASE, "static")
+)
 app.config["MAX_CONTENT_LENGTH"] = 256 * 1024
 app.config["DATABASE"] = os.environ.get("BRIEFREADY_DB", os.path.join(BASE, "briefready.db"))
 
