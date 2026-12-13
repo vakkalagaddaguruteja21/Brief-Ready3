@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}BriefReady{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><path d='M9 17l5 5 9-11' stroke='white' stroke-width='3.5' fill='none'/></svg>">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <header class="nav">
+    <a class="logo" href="/"><span class="logo-mark">✓</span>BriefReady</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav>
+      <a href="/#home">Home</a>
+      <a href="/#how">How It Works</a>
+      <a href="/#features">Features</a>
+      <a href="/#about">About</a>
+      <a class="btn primary" href="/create">Get Started</a>
+    </nav>
+  </header>
+  {% block content %}{% endblock %}
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

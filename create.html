@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Create a Brief – BriefReady{% endblock %}
+{% block body_class %}app{% endblock %}
+{% block content %}
+<main class="narrow">
+  <h1>Create Your Project Brief</h1>
+  <p class="sub">Paste the request exactly as your client sent it.</p>
+  <div class="card">
+    <label for="request" class="sr">Client's project request</label>
+    <textarea id="request" rows="11" maxlength="{{ max_chars }}" placeholder="Paste your client's project request here..."></textarea>
+    <div class="row between">
+      <span id="counter" class="muted" data-max="{{ max_chars }}">0 / {{ max_chars }} characters</span>
+      <div class="row">
+        <button class="btn" id="example">Example Request</button>
+        <button class="btn" id="clear">Clear Text</button>
+        <button class="btn primary" id="analyse">Analyse Request</button>
+      </div>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+  </div>
+  <p class="muted small">🔒 Your text is analysed and not stored. It is saved only if you press Save Changes on the brief.</p>
+  <section id="saved" hidden>
+    <h2>Saved briefs</h2>
+    <ul id="saved-list" class="list"></ul>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/create.js') }}"></script>{% endblock %}

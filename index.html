@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}BriefReady – Smart Project Brief Generator{% endblock %}
+{% block content %}
+<main>
+  <section id="home" class="hero wrap">
+    <div>
+      <p class="pill">Smart Project Brief Generator</p>
+      <h1>Turn Unclear Requests into <span>Clear Project Briefs.</span></h1>
+      <p class="lead">Stop guessing what your clients want. Convert project requests into organised, actionable briefs in seconds.</p>
+      <div class="row">
+        <a class="btn primary big" href="/create">Create Your Brief</a>
+        <a class="btn big" href="#how">See How It Works</a>
+      </div>
+    </div>
+    <div class="card preview" aria-label="Example project brief">
+      <div class="preview-head"><strong>Project Brief</strong><span class="tag warn">Example</span></div>
+      <p class="quote">“Build a modern online store. Need it ASAP.”</p>
+      <h4>Confirmed</h4>
+      <ul class="ticks"><li>E-commerce website</li></ul>
+      <h4>Needs clarification</h4>
+      <p><span class="tag warn">modern</span> <span class="tag warn">ASAP</span></p>
+      <h4>Missing</h4>
+      <p><span class="tag bad">Deadline</span> <span class="tag bad">Payment methods</span> <span class="tag bad">Budget</span></p>
+    </div>
+  </section>
+
+  <section id="features" class="wrap section">
+    <h2>Features</h2>
+    <p class="sub">Everything you need before you start the work.</p>
+    <div class="grid three">
+      {% for icon, title, text in [
+        ("🔍", "Requirement Detection", "Picks out what the client actually asked for, with the supporting phrase."),
+        ("🧩", "Missing Information Identification", "Shows what was never mentioned: deadline, budget, content and more."),
+        ("❓", "Unclear Statement Detection", "Flags vague wording such as “modern” or “as soon as possible”."),
+        ("📄", "Automatic Brief Generation", "Builds an editable eight-section brief without inventing facts."),
+        ("✅", "Deliverables Checklist", "Turns requirements into tasks you can track."),
+        ("💬", "Client Question Suggestions", "Gives you a prioritised list of questions to send back.")] %}
+      <article class="card feature"><div class="icon">{{ icon }}</div><h3>{{ title }}</h3><p>{{ text }}</p></article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="how" class="wrap section">
+    <h2>How It Works</h2>
+    <ol class="grid four steps">
+      {% for title in ["Paste your project request.", "Analyse the requirements.", "Identify unclear and missing details.", "Generate and edit your project brief."] %}
+      <li class="card"><span class="num">{{ loop.index }}</span><h3>{{ title }}</h3></li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section id="about" class="wrap section">
+    <div class="card about">
+      <h2>About BriefReady</h2>
+      <p>Freelancers and small teams often get instructions like “Build a modern website quickly.” BriefReady helps you find what is missing before work starts.</p>
+      <p>The analysis uses text-processing rules that run on this server. It can miss unusual wording, so always review the result and confirm details with your client. Your text is not stored unless you press <strong>Save Changes</strong>.</p>
+      <a class="btn primary" href="/create">Get Started</a>
+    </div>
+  </section>
+</main>
+<footer>BriefReady · A college project MVP</footer>
+{% endblock %}

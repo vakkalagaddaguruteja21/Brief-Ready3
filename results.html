@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Analysis Results – BriefReady{% endblock %}
+{% block body_class %}app{% endblock %}
+{% block content %}
+<div class="dash">
+  <aside>
+    <button class="tab active" data-tab="analysis">🔍 Analysis</button>
+    <button class="tab" data-tab="brief">📄 Project Brief</button>
+    <button class="tab" data-tab="checklist">✅ Checklist</button>
+    <button class="tab" data-tab="questions">💬 Client Questions</button>
+    <a class="tab" href="/create">＋ New request</a>
+  </aside>
+  <main>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="analysis" class="panel">
+      <h1>Analysis Results</h1>
+      <div class="grid four stats" id="stats"></div>
+      <div id="original-box" class="card"><h3>Original request</h3><p id="original" class="pre"></p></div>
+      <h2><span class="dot good"></span>Confirmed Requirements</h2><div id="confirmed" class="grid two"></div>
+      <h2><span class="dot warn"></span>Unclear Requirements</h2><div id="unclear" class="grid two"></div>
+      <h2><span class="dot bad"></span>Missing Information</h2>
+      <p class="muted">Not mentioned in the request. These are not facts.</p><div id="missing" class="grid two"></div>
+      <div id="excluded-box" hidden><h2>Stated as not required</h2><div id="excluded" class="grid two"></div></div>
+    </section>
+
+    <section id="brief" class="panel" hidden>
+      <div class="row between">
+        <h1>Project Brief</h1>
+        <div class="row">
+          <button class="btn" id="edit">Edit</button>
+          <button class="btn primary" id="save">Save Changes</button>
+          <button class="btn" id="copy">Copy Brief</button>
+          <button class="btn" id="pdf">Download as PDF</button>
+        </div>
+      </div>
+      <p class="muted">Press Edit to change any section. Review it before sending it to a client.</p>
+      <div id="sections"></div>
+    </section>
+
+    <section id="checklist" class="panel" hidden>
+      <h1>Deliverables Checklist</h1>
+      <div class="progress"><div id="bar"></div></div>
+      <p id="progress-text" class="muted"></p>
+      <ul id="tasks" class="list"></ul>
+      <button class="btn primary" id="save-checklist">Save Changes</button>
+    </section>
+
+    <section id="questions" class="panel" hidden>
+      <div class="row between"><h1>Client Questions</h1><button class="btn primary" id="copy-questions">Copy Questions</button></div>
+      <p class="muted">Ordered by priority.</p>
+      <ol id="question-list" class="list"></ol>
+    </section>
+  </main>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/results.js') }}"></script>{% endblock %}
